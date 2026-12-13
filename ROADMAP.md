@@ -8,10 +8,10 @@ Este checklist descreve o estado do Electron neste repositório. `[x]` indica al
 - [x] Receber menções e SubGifts no painel de eventos, com notificações nativas configuráveis.
 - [x] Operar pela bandeja, iniciar com o Windows, iniciar minimizado e verificar atualizações.
 - [x] Preservar o login legado para quem já possui `credentials.json`.
-- [x] Permitir voltar da tela Web para o login com OAuth salvo, sem alterar a sessão Web ou o `credentials.json`.
+- [x] Permitir voltar da tela Web para o login com OAuth salvo, sem alterar os dados dos outros métodos.
 - [x] Entrar com a Twitch pelo Web usando código temporário no retorno ao Electron, sem token na URL.
 - [x] Separar o login da conexão aos canais e mostrar a foto do perfil antes da conexão.
-- [x] Salvar a sessão Web em arquivo separado, protegido pelo `safeStorage`, e validar o token ao restaurá-la.
+- [x] Proteger os três métodos de login no `UserOAuth.bin` com `safeStorage`, migrar os arquivos antigos e validar o token Web ao restaurá-lo.
 - [x] Usar a opção **Conectar automaticamente** também com o login Web.
 - [x] Usar **Desconectar** para sair dos canais sem apagar o login salvo.
 - [x] Ao detectar token Web inválido, limpar a sessão, avisar por notificação nativa e abrir a tela de login.
@@ -50,4 +50,4 @@ Este checklist descreve o estado do Electron neste repositório. `[x]` indica al
 - [x] Desabilitar Node.js nas páginas, restringir a API exposta pelo preload e avaliar a mudança do IRC para outro processo. O IRC permanece no preload por enquanto; colocá-lo no processo principal adicionaria tráfego de mensagens e trabalho ao processo das janelas.
 - [ ] Substituir o uso restante de `@electron/remote` e das dependências Node.js nos preloads por IPC específico; mover o IRC/`tmi.js` para fora do preload e então ativar e testar o sandbox das três janelas.
 - [ ] Validar o tempo de entrada, a responsividade da interface e a reconexão após perda de rede com até 100 canais selecionados, inclusive quando a lista salva tiver mais de 100.
-- [ ] Fechar a matriz de testes e empacotamento da versão 0.1.15 para Windows 32 bits.
+- [ ] Fechar a matriz de testes e empacotamento da versão 0.1.15 para Windows 32 bits. O portátil foi gerado localmente; a política de assinatura deste Windows bloqueou a etapa temporária do NSIS. Validar o instalador pelo acionamento manual do workflow de release, que gera pacotes sem publicá-los.

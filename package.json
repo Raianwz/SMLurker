@@ -1,6 +1,6 @@
 {
   "name": "SMlurker",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Twitch chat lurker for Windows",
   "main": "main.js",
   "scripts": {
@@ -75,5 +75,8 @@
     "@electron/remote": "^2.1.3",
     "electron-updater": "^6.8.9",
     "tmi.js": "^1.8.5"
+  },
+  "overrides": {
+    "tar": "^8.1.8"
   }
 }
